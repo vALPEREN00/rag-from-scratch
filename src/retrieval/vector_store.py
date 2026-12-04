@@ -35,6 +35,52 @@ class ChromaVectorStore:
         return self.collection.count()
 
 
+    def query_by_embedding(self, query_embedding: list[float], top_k: int=5) -> list[dict]:
+        """Verilen sorgu vektörüne k benzerliği en yakın olan top_k chunk'ı döndürür."""
+        total = self.count()
+        if total == 0:
+            return []
+
+        results = self.collection.query(
+            query_embeddings = [query_embedding],
+            n_results = min(top_k, total),
+            include = ["documents", "metadatas", "distances"]
+        )
+
+        hits: list[dict] = []
+        ids = results["ids"][0]
+        docs = results["documents"][0]
+        metas = results["metadatas"][0]
+        distances = results["distances"][0]
+
+        for chunk_id, text, meta, distance in zip(ids, docs, metas, distances):
+            hits.append({
+                "chunk_id": chunk_id,
+                "text": text,
+                "source": meta["source"],
+                "page": meta["page"],
+                "score": round(1 - distance, 4)
+            })
+
+        return hits
+
+    def get_all_chunks(self) -> list[dict]:
+        """BM25 indeksini oluşturmak için DB'deki tüm chunk'ları ve metadata'yı döndürür."""
+        if self.count( ) == 0:
+            return []
+
+        data = self.collection.get(include=["documents", "metadatas"])
+        return[
+            {
+                "chunk_id": chunk_id,
+                "text": text,
+                "source": meta["source"],
+                "page": meta["page"],
+            }
+            for chunk_id, text, meta in zip(data["ids"], data["documents"], data["metadatas"])
+        ]
+
+
 if __name__ == "__main__":
     pages = load_pdf("data/raw/openai_agents_guide.pdf")
     chunks = chunk_documents(pages, chunk_size=512, overlap= 64)
