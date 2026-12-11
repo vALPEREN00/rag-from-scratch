@@ -1,0 +1,36 @@
+{
+  "vector": {
+    "mode": "vector",
+    "ragas": {
+      "faithfulness": 0.944,
+      "context_recall": 0.8,
+      "llm_context_precision_with_reference": 0.7562
+    },
+    "refusal": {
+      "unanswerable_total": 5,
+      "correct_refusals": 5,
+      "refusal_accuracy": 1.0,
+      "answerable_total": 25,
+      "false_refusals": 1,
+      "answer_rate": 0.96
+    },
+    "avg_latency_sec": 2.66
+  },
+  "hybrid": {
+    "mode": "hybrid",
+    "ragas": {
+      "faithfulness": 1.0,
+      "context_recall": 0.88,
+      "llm_context_precision_with_reference": 0.7333
+    },
+    "refusal": {
+      "unanswerable_total": 5,
+      "correct_refusals": 5,
+      "refusal_accuracy": 1.0,
+      "answerable_total": 25,
+      "false_refusals": 0,
+      "answer_rate": 1.0
+    },
+    "avg_latency_sec": 4.54
+  }
+}

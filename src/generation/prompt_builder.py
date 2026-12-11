@@ -4,7 +4,7 @@ from src.retrieval.hybrid_retriever import RetrievedChunk
 INSUFFICIENT_CONTEXT_TOKEN = "INSUFFICIENT_CONTEXT"
 
 NO_ANSWER_MESSAGE = (
-    "Bilmiyorum. Bu sorunun cevabı sağlanan dokümnalarda bulunmamaktadır."
+    "Bilmiyorum. Bu sorunun cevabı sağlanan dokümnanlarda bulunmamaktadır."
 )
 
 SYSTEM_PROMPT = f""" Sen yalnızca sağlanan doküman parçalarına dayanarak cevap veren titiz bir RAG asistanısın.
