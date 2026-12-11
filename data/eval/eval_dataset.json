@@ -1,0 +1,212 @@
+[
+  {
+    "id": "q01",
+    "category": "factual",
+    "answerable": true,
+    "question": "What distinguishes an agent from conventional software?",
+    "ground_truth": "While conventional software streamlines and automates workflows, agents can perform workflows on the user's behalf with a high degree of independence, using an LLM to manage execution, make decisions, select tools, and self-correct."
+  },
+  {
+    "id": "q02",
+    "category": "factual",
+    "answerable": true,
+    "question": "What are the three core components of an agent?",
+    "ground_truth": "In its most fundamental form, an agent consists of three core components: a Model (the LLM powering reasoning and decision-making), Tools (external functions or APIs to take action), and Instructions (explicit guidelines and guardrails defining behavior)."
+  },
+  {
+    "id": "q03",
+    "category": "factual",
+    "answerable": true,
+    "question": "In what situations should you consider building an agent instead of traditional rule-based automation?",
+    "ground_truth": "Agents are suited for workflows where deterministic, rule-based approaches fall short, such as complex decision-making requiring nuanced judgment, difficult-to-maintain sprawling rulesets, and heavy reliance on unstructured data."
+  },
+  {
+    "id": "q04",
+    "category": "factual",
+    "answerable": true,
+    "question": "What real-world example does the guide use to illustrate when an agent is useful over deterministic rules?",
+    "ground_truth": "The guide uses payment fraud analysis as an example where traditional rule-based engines struggle with nuance and unstructured signals compared to an LLM-powered agent."
+  },
+  {
+    "id": "q05",
+    "category": "factual",
+    "answerable": true,
+    "question": "What are the three principles recommended for selecting a model for an agent?",
+    "ground_truth": "Set up evals to establish a performance baseline, focus on meeting your accuracy target with the best models available first, and then optimize for cost and latency by replacing larger models with smaller ones where possible."
+  },
+  {
+    "id": "q06",
+    "category": "factual",
+    "answerable": true,
+    "question": "What are the three broad types of tools agents need?",
+    "ground_truth": "Agents broadly need three types of tools: Data tools (retrieve context and information), Action tools (interact with systems to change state or perform actions), and Orchestration tools (agents themselves serving as tools for other agents)."
+  },
+  {
+    "id": "q07",
+    "category": "terminology",
+    "answerable": true,
+    "question": "What are examples of Data tools for an agent?",
+    "ground_truth": "Examples of Data tools include querying transaction databases or CRM systems, reading PDF documents, or searching the web to retrieve necessary context."
+  },
+  {
+    "id": "q08",
+    "category": "terminology",
+    "answerable": true,
+    "question": "What are examples of Action tools for an agent?",
+    "ground_truth": "Action tools interact with external systems to take actions such as sending emails, updating customer records in a CRM, or handing off a customer service ticket to a human."
+  },
+  {
+    "id": "q09",
+    "category": "factual",
+    "answerable": true,
+    "question": "What best practices does the guide recommend for configuring agent instructions?",
+    "ground_truth": "Best practices include using existing documents (such as operating procedures or support scripts), breaking tasks into smaller clear steps, defining clear actions for every step, and explicitly capturing edge cases."
+  },
+  {
+    "id": "q10",
+    "category": "factual",
+    "answerable": true,
+    "question": "How can prompt templates help when maintaining agent instructions?",
+    "ground_truth": "Prompt templates allow a single flexible base prompt to accept policy variables for different use cases, simplifying maintenance and evaluation because you can update variables rather than rewriting entire workflows."
+  },
+  {
+    "id": "q11",
+    "category": "factual",
+    "answerable": true,
+    "question": "What are the two main categories of agent orchestration patterns?",
+    "ground_truth": "Orchestration patterns fall into two categories: single-agent systems (one model equipped with tools and instructions running in a loop) and multi-agent systems (workflow execution distributed across multiple coordinated agents)."
+  },
+  {
+    "id": "q12",
+    "category": "factual",
+    "answerable": true,
+    "question": "Why does the guide recommend starting with a single-agent system before moving to multiple agents?",
+    "ground_truth": "A single agent can handle many tasks by incrementally adding tools, keeping complexity manageable and simplifying evaluation and maintenance without prematurely introducing multi-agent orchestration overhead."
+  },
+  {
+    "id": "q13",
+    "category": "terminology",
+    "answerable": true,
+    "question": "What is a 'run' in agent orchestration and what are common exit conditions?",
+    "ground_truth": "A run is typically implemented as a loop that lets agents operate until an exit condition is reached. Common exit conditions include tool calls, a specific structured output, errors, or reaching a maximum number of turns."
+  },
+  {
+    "id": "q14",
+    "category": "terminology",
+    "answerable": true,
+    "question": "In the Agents SDK, which method is used to start an agent run?",
+    "ground_truth": "In the Agents SDK, agents are started using the Runner.run() method."
+  },
+  {
+    "id": "q15",
+    "category": "multi_part",
+    "answerable": true,
+    "question": "When should you consider splitting a single agent into a multi-agent system?",
+    "ground_truth": "You should consider splitting into multiple agents when prompts contain too much complex branching logic or when tool overload occurs—such as overlapping tools where improving tool names and descriptions no longer fixes poor tool selection."
+  },
+  {
+    "id": "q16",
+    "category": "multi_part",
+    "answerable": true,
+    "question": "What is the main difference between the manager pattern and the decentralized pattern in multi-agent systems?",
+    "ground_truth": "In the manager pattern, a central manager agent coordinates specialized agents via tool calls while retaining control and user interaction. In the decentralized pattern, peer agents transfer execution directly to one another using one-way handoffs."
+  },
+  {
+    "id": "q17",
+    "category": "terminology",
+    "answerable": true,
+    "question": "What is a handoff in the decentralized pattern?",
+    "ground_truth": "A handoff is a one-way transfer that allows an agent to delegate workflow execution to another specialized agent. In the Agents SDK, a handoff is represented as a type of tool or function."
+  },
+  {
+    "id": "q18",
+    "category": "multi_part",
+    "answerable": true,
+    "question": "When is the manager pattern preferable over the decentralized pattern?",
+    "ground_truth": "The manager pattern is ideal for workflows where you want only one central agent to control overall workflow execution and maintain direct access to the user, calling specialized agents as tools."
+  },
+  {
+    "id": "q19",
+    "category": "multi_part",
+    "answerable": true,
+    "question": "When is the decentralized pattern especially effective?",
+    "ground_truth": "The decentralized pattern is especially effective for scenarios like conversation triage, or whenever specialized agents should fully take over specific tasks without the original agent remaining involved."
+  },
+  {
+    "id": "q20",
+    "category": "factual",
+    "answerable": true,
+    "question": "Why should guardrails be implemented in layers rather than relying on a single guardrail?",
+    "ground_truth": "A single guardrail is unlikely to provide sufficient protection; combining multiple specialized guardrails—such as LLM-based classifiers, rules-based checks, and moderation APIs—creates more resilient agents alongside standard security controls."
+  },
+  {
+    "id": "q21",
+    "category": "terminology",
+    "answerable": true,
+    "question": "What is the purpose of a relevance classifier guardrail?",
+    "ground_truth": "A relevance classifier ensures agent responses stay within the intended scope by flagging off-topic user queries (for example, asking how tall the Empire State Building is in a support workflow)."
+  },
+  {
+    "id": "q22",
+    "category": "terminology",
+    "answerable": true,
+    "question": "What does a safety classifier guardrail detect?",
+    "ground_truth": "A safety classifier detects unsafe inputs such as jailbreaks or prompt injections that attempt to exploit system vulnerabilities or extract system instructions."
+  },
+  {
+    "id": "q23",
+    "category": "terminology",
+    "answerable": true,
+    "question": "How do PII filters and rules-based protections work as guardrails?",
+    "ground_truth": "PII filters vet model outputs to prevent unnecessary exposure of personally identifiable information, while rules-based protections apply simple deterministic measures like blocklists, input length limits, and regex filters."
+  },
+  {
+    "id": "q24",
+    "category": "terminology",
+    "answerable": true,
+    "question": "How does the Agents SDK execute guardrails by default?",
+    "ground_truth": "The Agents SDK treats guardrails as first-class concepts and relies on optimistic execution by default, where the primary agent runs concurrently with guardrails and raises an exception if a guardrail trips."
+  },
+  {
+    "id": "q25",
+    "category": "multi_part",
+    "answerable": true,
+    "question": "What are the two main triggers for human intervention in agent workflows?",
+    "ground_truth": "The two primary triggers for human intervention are exceeding failure thresholds (such as repeated retries or misunderstood customer intent) and taking high-risk, sensitive, or irreversible actions (such as canceling orders or processing large refunds)."
+  },
+  {
+    "id": "q26",
+    "category": "unanswerable",
+    "answerable": false,
+    "question": "What is the exact monthly API pricing per million tokens for GPT-5 mentioned in the guide?",
+    "ground_truth": ""
+  },
+  {
+    "id": "q27",
+    "category": "unanswerable",
+    "answerable": false,
+    "question": "Which Kubernetes ingress controller does the guide recommend for deploying multi-agent clusters?",
+    "ground_truth": ""
+  },
+  {
+    "id": "q28",
+    "category": "unanswerable",
+    "answerable": false,
+    "question": "What is the capital city and population of Turkey?",
+    "ground_truth": ""
+  },
+  {
+    "id": "q29",
+    "category": "unanswerable",
+    "answerable": false,
+    "question": "How does the guide recommend configuring PostgreSQL pgvector HNSW index parameters?",
+    "ground_truth": ""
+  },
+  {
+    "id": "q30",
+    "category": "unanswerable",
+    "answerable": false,
+    "question": "What temperature and top_p hyperparameter values did the guide report as optimal for fine-tuning Llama 3?",
+    "ground_truth": ""
+  }
+]
