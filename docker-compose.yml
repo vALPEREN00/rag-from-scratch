@@ -1,0 +1,12 @@
+services:
+  rag-app:
+    build: .
+    container_name: rag-from-scratch
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    volumes:
+      - ./chroma_db:/app/chroma_db
+      - ./data:/app/data
+    restart: unless-stopped
